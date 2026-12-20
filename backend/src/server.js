@@ -5,6 +5,18 @@ import jwt from 'jsonwebtoken';
 import cors from 'cors';
 import dotenv from 'dotenv';
 dotenv.config();
+const cors = require("cors");
+
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://frontend-team-alex1.vercel.app",
+        "https://frontend-f5s8j98b0-team-alex1.vercel.app"
+    ],
+    credentials: true
+}));
+
+app.use(express.json());
 const { MONGODB_URI, JWT_SECRET, CLIENT_URL, PORT = 5000 } = process.env;
 if (!MONGODB_URI || !JWT_SECRET || JWT_SECRET.length < 32) throw new Error('Set MONGODB_URI and a JWT_SECRET of at least 32 characters.');
 const app = express();
