@@ -1,10 +1,14 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
-require("dotenv").config();
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import dotenv from "dotenv";
+
+import authRoutes from "./routes/authRoutes.js";
+import postRoutes from "./routes/postRoutes.js";
+
+dotenv.config();
 
 const app = express();
-
 const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
@@ -18,20 +22,11 @@ if (process.env.CLIENT_URL) {
 }
 
 app.use(cors({
-    origin: function (origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error("CORS not allowed"));
-        }
-    },
+    origin: allowedOrigins,
     credentials: true
 }));
 
 app.use(express.json());
-
-const authRoutes = require("./routes/authRoutes");
-const postRoutes = require("./routes/postRoutes");
 
 app.use("/api/auth", authRoutes);
 app.use("/api/posts", postRoutes);
